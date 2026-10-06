@@ -132,7 +132,7 @@ class _ChatscreenState extends State<Chatscreen> {
                         isMe: false,
                       ),
                       MessageBubble(
-                        text: 'Oui, parfait. Je suis prêt.',
+                        text: 'Oui, parfait. Je suis prêt',
                         isMe: true,
                       ),
                     ],
