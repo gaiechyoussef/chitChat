@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1049754538292",
+    "project_id": "chitchat-app-a8a12",
+    "storage_bucket": "chitchat-app-a8a12.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1049754538292:android:3346af9ff4591e5e331561",
+        "android_client_info": {
+          "package_name": "com.example.chitchat_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCU0C1Invi-hqXTs-yODwVVUY3f7chVxW8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
