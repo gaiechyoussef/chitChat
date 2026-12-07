@@ -14,8 +14,20 @@ class _RegisterscreenState extends State<Registerscreen> {
   final FirebaseAuth _auth = FirebaseAuth.instance;
   String email = '';
   String password = '';
+  String confirmPassword = '';
+  DateTime? dateOfBirth;
 
   Future<void> _register() async {
+    if (password != confirmPassword) {
+      _showMessage('Passwords do not match');
+      return;
+    }
+
+    if (dateOfBirth == null) {
+      _showMessage('Please select your date of birth');
+      return;
+    }
+
     try {
       final user = await _auth.createUserWithEmailAndPassword(
         email: email,
@@ -29,10 +41,31 @@ class _RegisterscreenState extends State<Registerscreen> {
       }
     } on FirebaseAuthException catch (e) {
       if (!mounted) return;
-
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(e.message ?? 'Registration failed')),
       );
+    }
+  }
+
+  void _showMessage(String message) {
+    ScaffoldMessenger.of(context)
+        .showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Future<void> _selectDateOfBirth() async {
+    final today = DateTime.now();
+    final selectedDate = await showDatePicker(
+      context: context,
+      initialDate:
+          dateOfBirth ?? DateTime(today.year - 18, today.month, today.day),
+      firstDate: DateTime(1900),
+      lastDate: today,
+    );
+
+    if (selectedDate != null) {
+      setState(() {
+        dateOfBirth = selectedDate;
+      });
     }
   }
 
@@ -52,7 +85,10 @@ class _RegisterscreenState extends State<Registerscreen> {
           child: LayoutBuilder(
             builder: (context, constraints) {
               return SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 24),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 28,
+                  vertical: 24,
+                ),
                 child: ConstrainedBox(
                   constraints: BoxConstraints(minHeight: constraints.maxHeight),
                   child: Center(
@@ -117,11 +153,66 @@ class _RegisterscreenState extends State<Registerscreen> {
                                   password = value;
                                 },
                               ),
+                              CustomTextField(
+                                obscureText: true,
+                                decoration: const InputDecoration(
+                                  hintText: 'Confirm your password',
+                                ),
+                                onChanged: (value) {
+                                  confirmPassword = value;
+                                },
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.all(8),
+                                child: InkWell(
+                                  onTap: _selectDateOfBirth,
+                                  borderRadius: BorderRadius.circular(32),
+                                  child: InputDecorator(
+                                    decoration: const InputDecoration(
+                                      hintText: 'Date of birth',
+                                      prefixIcon: Icon(Icons.calendar_today),
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.all(
+                                          Radius.circular(32),
+                                        ),
+                                      ),
+                                      enabledBorder: OutlineInputBorder(
+                                        borderSide: BorderSide(
+                                          color: Colors.blueAccent,
+                                        ),
+                                        borderRadius: BorderRadius.all(
+                                          Radius.circular(32),
+                                        ),
+                                      ),
+                                    ),
+                                    child: Text(
+                                      dateOfBirth == null
+                                          ? 'Select your date of birth'
+                                          : MaterialLocalizations.of(context)
+                                                .formatMediumDate(dateOfBirth!),
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        color: dateOfBirth == null
+                                            ? Theme.of(context).hintColor
+                                            : null,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
                               const SizedBox(height: 8),
                               MyButton(
                                 color: const Color(0xFFFFA94D),
                                 onPressed: _register,
                                 title: 'Register',
+                              ),
+                              Center(
+                                child: Image.asset(
+                                  'images/gmail.png',
+                                  height: 48,
+                                  width: 48,
+                                  semanticLabel: 'Gmail',
+                                ),
                               ),
                             ],
                           ),
